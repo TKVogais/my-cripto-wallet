@@ -1,0 +1,176 @@
+# 💻 Projeto My Crypto Wallet - Backend (NestJS) + Frontend (Next.js)
+
+Este projeto é uma aplicação **Full Stack** desenvolvida com **NestJS (backend)** e **Next.js (frontend)**, utilizando **PostgreSQL** e **Redis** como parte da infraestrutura.  
+
+Foi criado com foco em arquitetura limpa, escalabilidade e facilidade de deploy usando **Docker Compose**.
+
+---
+
+## 🧱 1. Arquitetura e Infraestrutura
+
+O ambiente completo é orquestrado pelo **Docker Compose**, contendo os seguintes serviços:
+
+| Serviço   | Tecnologia  | Porta | Função |
+|------------|--------------|-------|---------|
+| `backend`  | NestJS       | 4000  | API principal |
+| `frontend` | Next.js      | 3000  | Interface web |
+| `db`       | PostgreSQL   | 5432  | Banco de dados relacional |
+| `redis`    | Redis        | 6379  | Cache e filas |
+
+A aplicação utiliza o padrão **monorepo** (pastas `frontend/` e `backend/` no mesmo projeto).
+
+---
+
+## ⚙️ 2. Pré-requisitos
+
+Antes de iniciar, instale em sua máquina:
+
+- [Node.js](https://nodejs.org/) (v18+ recomendado)  
+- [npm](https://www.npmjs.com/) ou [Yarn](https://yarnpkg.com/)  
+- [Docker](https://www.docker.com/get-started)  
+- [Docker Compose](https://docs.docker.com/compose/install/)
+
+---
+
+## 📦 3. Estrutura do Projeto
+
+```
+mycrypto/
+│
+├── backend/             # API (NestJS)
+│   ├── src/
+│   ├── .env
+│   ├── Dockerfile
+│   └── package.json
+│
+├── frontend/            # Interface (Next.js)
+│   ├── app/
+│   ├── .env
+│   ├── Dockerfile
+│   └── package.json
+│
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## 🔧 4. Configuração das Variáveis de Ambiente
+
+Crie um arquivo `.env` dentro de **backend/** e outro dentro de **frontend/** conforme os exemplos abaixo:
+
+### 🗄️ Backend (`backend/.env`)
+```env
+# Porta da API
+PORT=4000
+
+# Banco de dados
+DB_HOST=db
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=crypto_db
+
+
+# Redis
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+
+### 💻 Frontend (`frontend/.env`)
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+PORT=3000
+```
+
+---
+
+## 🐳 5. Executando com Docker Compose
+
+### 1️⃣ Iniciar toda a stack
+```bash
+docker-compose up --build
+```
+
+O comando:
+- sobe o PostgreSQL, Redis, backend e frontend
+- aguarda os serviços estarem saudáveis antes de iniciar o frontend  
+- realiza hot reload durante o desenvolvimento
+
+### 2️⃣ Parar os containers
+```bash
+docker-compose down
+```
+
+### 3️⃣ Ver logs
+```bash
+docker-compose logs -f
+```
+
+---
+
+## 🚀 6. Execução Manual (sem Docker)
+
+### Backend
+```bash
+cd backend
+npm install
+npm run start:dev
+```
+A API rodará em [http://localhost:4000](http://localhost:4000)
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+O front rodará em [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 🧩 7. Padrões de Código e Boas Práticas
+
+| Padrão | Descrição |
+|--------|------------|
+| **Clean Architecture** | Separação de camadas (módulos, services, controllers, DTOs). |
+| **ConfigModule (NestJS)** | Gestão de variáveis de ambiente centralizada. |
+| **TypeORM** | ORM com migrations e repositórios customizados. |
+| **Prettier + ESLint** | Padronização de código automatizada. |
+| **Next.js (App Router)** | Organização por rotas e componentes reutilizáveis. |
+| **TailwindCSS + Shadcn UI** | Interface moderna e consistente. |
+
+---
+
+## 🧠 8. Health Checks e Dependências
+
+| Serviço | Healthcheck | Objetivo |
+|----------|--------------|-----------|
+| **db** | `pg_isready` | Aguarda o Postgres estar pronto |
+| **redis** | `redis-cli ping` | Aguarda resposta “PONG” |
+| **frontend** | Espera todos os anteriores estarem saudáveis | Garante inicialização ordenada |
+---
+
+## 🧱 10. Decisões Técnicas
+
+1. **NestJS** — Arquitetura modular e escalável, suporte nativo a TypeScript, integração fácil com Swagger e validação.  
+2. **Next.js** — Framework moderno para frontend com renderização híbrida e otimização de desempenho.  
+3. **PostgreSQL** — Banco de dados relacional estável e de alta performance.  
+4. **Redis** — Utilizado para cache, filas e rate limiting.  
+5. **Docker Compose** — Orquestração simplificada de múltiplos serviços.  
+6. **TypeORM** — Abstração do banco com suporte a migrations e relações complexas.   
+9. **Clean Code + ESLint + Prettier** — Garantia de consistência e legibilidade.
+
+---
+
+## 🧾 12. Licença
+
+Este projeto é de código aberto sob a licença **MIT** — sinta-se livre para utilizar e modificar conforme necessário.
+
+---
+
+## ✨ Autor
+
+**Desenvolvido por [Gabriel Júnio Paranaguá Vpgais]**  
+📧 Contato: gvparanagua@gmail.com  
+🌐 GitHub: [github.com/seunome](https://github.com/TKVogais)

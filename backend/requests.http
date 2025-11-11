@@ -1,0 +1,6 @@
+###
+GET http://localhost:4000/cryptos/list
+
+Content-Type: application/json
+ 
+ 
